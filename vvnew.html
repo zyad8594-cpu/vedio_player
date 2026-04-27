@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشغل فيديو متكامل مع التنقل</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>مشغل الفيديو المتكامل</h1>
+            <p class="subtitle">شغل مقاطع الفيديو من جهازك وتنقل بينها بسهولة</p>
+        </header>
+        
+        <section class="upload-section">
+            <input type="file" id="fileInput" accept="video/*" class="hidden" multiple>
+            <button class="upload-btn" id="upload-btn">
+                <span>📁 اختر فيديوهات من جهازك</span>
+            </button>
+            <p class="file-name" id="fileName">لم يتم اختيار أي فيديوهات بعد</p>
+        </section>
+        
+        <div class="video-container">
+            <video id="videoPlayer">
+                المتصفح الخاص بك لا يدعم تشغيل الفيديو.
+            </video>
+            
+            <div class="controls">
+                <button class="control-btn" id="playBtn" title="تشغيل" disabled>▶</button>
+                <button class="control-btn" id="prevBtn"  title="السابق" disabled>⏭</button>
+                <button class="control-btn" id="nextBtn" title="التالي" disabled>⏮ </button>
+                
+
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div class="time-display" id="timeDisplay">00:00 / 00:00</div>
+                
+                <div class="volume-container">
+                    <button class="control-btn" id="muteBtn" title="كتم" disabled>🔊</button>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.1" value="1" disabled>
+                </div>
+                
+                <button class="control-btn" id="fullscreenBtn" title="شاشة كاملة" disabled>⛶</button>
+            </div>
+        </div>
+        
+        <div class="navigation-controls">
+            
+        </div>
+        
+        <div class="playlist-section">
+            <h2 class="playlist-title">قائمة التشغيل</h2>
+            <div class="playlist" id="playlist">
+                <!-- سيتم إضافة الفيديوهات هنا -->
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>كيفية الاستخدام:</h2>
+            <ol>
+                <li>انقر على زر "اختر فيديوهات من جهازك" لرفع مقاطع فيديو متعددة</li>
+                <li>استخدم أزرار التحكم لتشغيل وإيقاف الفيديو</li>
+                <li>استخدم أزرار "الفيديو السابق" و "الفيديو التالي" للتنقل بين الفيديوهات</li>
+                <li>انقر على أي فيديو في قائمة التشغيل لبدء تشغيله مباشرة</li>
+                <li>اسحب شريط التقدم للانتقال إلى أي جزء من الفيديو</li>
+                <li>اضبط مستوى الصوت باستخدام المنزلق المخصص</li>
+                <li>استخدم زر الشاشة الكاملة لمشاهدة الفيديو بحجم أكبر</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

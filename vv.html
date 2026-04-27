@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشغل فيديو متكامل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .upload-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .upload-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin: 10px;
+        }
+        
+        .upload-btn:hover {
+            background: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .upload-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .file-name {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #e0e0e0;
+        }
+        
+        .video-container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+        
+        video {
+            width: 100%;
+            max-height: 500px;
+            display: block;
+        }
+        
+        .controls {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .control-btn {
+            padding: 10px 20px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .control-btn:hover {
+            background: #0b7dda;
+            transform: scale(1.05);
+        }
+        
+        .control-btn:disabled {
+            background: #757575;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-container {
+            flex-grow: 1;
+            height: 8px;
+            background: #444;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #2196F3;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+        
+        .time-display {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            min-width: 100px;
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .volume-slider {
+            width: 80px;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: right;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .instructions h2 {
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+        
+        .instructions ol {
+            padding-right: 20px;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .progress-container {
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>مشغل الفيديو المتكامل</h1>
+            <p class="subtitle">شغل مقاطع الفيديو من جهازك بسهولة وسلاسة</p>
+        </header>
+        
+        <section class="upload-section">
+            <input type="file" id="fileInput" accept="video/*" class="hidden">
+            <button class="upload-btn" id="uploadBtn">
+                <span>📁 اختر فيديو من جهازك</span>
+            </button>
+            <p class="file-name" id="fileName">لم يتم اختيار أي فيديو بعد</p>
+        </section>
+        
+        <div class="video-container">
+            <video id="videoPlayer">
+                المتصفح الخاص بك لا يدعم تشغيل الفيديو.
+            </video>
+            
+            <div class="controls">
+                <button class="control-btn" id="playBtn" disabled>▶ تشغيل</button>
+                <button class="control-btn" id="pauseBtn" disabled>⏸ إيقاف</button>
+                <button class="control-btn" id="muteBtn" disabled>🔊 كتم</button>
+                
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div class="time-display" id="timeDisplay">00:00 / 00:00</div>
+                
+                <div class="volume-container">
+                    <span>🔊</span>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.1" value="1" disabled>
+                </div>
+                
+                <button class="control-btn" id="fullscreenBtn" disabled>⛶ شاشة كاملة</button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>كيفية الاستخدام:</h2>
+            <ol>
+                <li>انقر على زر "اختر فيديو من جهازك" لرفع مقطع فيديو</li>
+                <li>استخدم أزرار التحكم لتشغيل وإيقاف الفيديو</li>
+                <li>اسحب شريط التقدم للانتقال إلى أي جزء من الفيديو</li>
+                <li>اضبط مستوى الصوت باستخدام المنزلق المخصص</li>
+                <li>استخدم زر الشاشة الكاملة لمشاهدة الفيديو بحجم أكبر</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // العناصر الرئيسية
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileName = document.getElementById('fileName');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        
+        // رفع الفيديو من الجهاز
+        uploadBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                fileName.textContent = file.name;
+                
+                // إنشاء رابط مؤقت للفيديو
+                const videoURL = URL.createObjectURL(file);
+                videoPlayer.src = videoURL;
+                
+                // تفعيل أزرار التحكم
+                playBtn.disabled = false;
+                pauseBtn.disabled = false;
+                muteBtn.disabled = false;
+                volumeSlider.disabled = false;
+                fullscreenBtn.disabled = false;
+                
+                // إعادة تعيين حالة الأزرار
+                muteBtn.textContent = '🔊 كتم';
+                volumeSlider.value = 1;
+            }
+        });
+        
+        // التحكم في التشغيل
+        playBtn.addEventListener('click', () => {
+            videoPlayer.play();
+        });
+        
+        pauseBtn.addEventListener('click', () => {
+            videoPlayer.pause();
+        });
+        
+        // التحكم في الصوت
+        muteBtn.addEventListener('click', () => {
+            videoPlayer.muted = !videoPlayer.muted;
+            muteBtn.textContent = videoPlayer.muted ? '🔇 إلغاء الكتم' : '🔊 كتم';
+        });
+        
+        volumeSlider.addEventListener('input', () => {
+            videoPlayer.volume = volumeSlider.value;
+        });
+        
+        // تحديث شريط التقدم والوقت
+        videoPlayer.addEventListener('timeupdate', () => {
+            const progress = (videoPlayer.currentTime / videoPlayer.duration) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            const currentTime = formatTime(videoPlayer.currentTime);
+            const duration = formatTime(videoPlayer.duration);
+            timeDisplay.textContent = `${currentTime} / ${duration}`;
+        });
+        
+        // الانتقال إلى وقت معين بالنقر على شريط التقدم
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            videoPlayer.currentTime = percent * videoPlayer.duration;
+        });
+        
+        // وضع الشاشة الكاملة
+        fullscreenBtn.addEventListener('click', () => {
+            if (videoPlayer.requestFullscreen) {
+                videoPlayer.requestFullscreen();
+            } else if (videoPlayer.webkitRequestFullscreen) {
+                videoPlayer.webkitRequestFullscreen();
+            } else if (videoPlayer.msRequestFullscreen) {
+                videoPlayer.msRequestFullscreen();
+            }
+        });
+        
+        // تنسيق الوقت
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "00:00";
+            
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // إعادة تعيين المشغل عند انتهاء الفيديو
+        videoPlayer.addEventListener('ended', () => {
+            progressBar.style.width = '0%';
+            timeDisplay.textContent = '00:00 / 00:00';
+        });
+    </script>
+</body>
+</html>
